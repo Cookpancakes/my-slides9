@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI랑 같이 일하는 외교행정 · 포트폴리오</title>
+<meta name="description" content="주한독일대사관 영사 민원 안내를 사례로 본 AI 활용 가능성, 위험, 그리고 담당자의 미래">
+<!--
+  사용법 · E: 글자 직접 수정 · Ctrl+S: 수정본 저장
+  슬라이드 링크는 화면 오른쪽 아래 ‘✏️ 수정하기’ 안의 ‘슬라이드 주소’ 칸에서 바꿀 수 있습니다.
+-->
+<style>
+:root{--bg:#0a0f24;--ink:#f3f6ff;--mute:#a9b7dc;--acc:#d6ff3d;--coral:#ff5d7d;--cyan:#37e0ff;--vio:#a085ff;--amber:#ffc83d;--glass:rgba(255,255,255,.07);--bd:rgba(255,255,255,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55;word-break:keep-all}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(160deg,#0a0f24,#101a3c 60%,#0a0f24)}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.6px);background-size:30px 30px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:480px;height:480px;background:var(--acc);left:-140px;top:-160px;opacity:.25}
+.b2{width:560px;height:560px;background:var(--vio);right:-180px;top:20%;animation-duration:22s}
+.b3{width:420px;height:420px;background:var(--coral);left:30%;bottom:-240px;opacity:.3;animation-duration:20s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.18)}}
+main,nav{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;max-width:1160px;margin:0 auto}
+.logo{font-weight:900;letter-spacing:-.02em;font-size:18px}.logo i{font-style:normal;color:var(--acc)}
+.pill{display:inline-block;background:var(--acc);color:#0a0f24;font-weight:900;font-size:14px;padding:5px 14px;border-radius:99px;transform:rotate(-2deg)}
+.btn{display:inline-block;text-decoration:none;font-weight:900;font-size:17px;padding:14px 26px;border-radius:99px;border:2px solid var(--acc);color:var(--ink);transition:.2s;font-family:inherit;background:none;cursor:pointer}
+.btn.pri{background:var(--acc);color:#0a0f24}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -10px var(--acc)}
+nav .btn{padding:8px 18px;font-size:14px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;min-height:calc(100vh - 80px);padding-bottom:30px}
+h1{font-size:clamp(40px,6vw,80px);line-height:1.06;font-weight:900;letter-spacing:-.045em;margin:16px 0 22px}
+.grad{background:linear-gradient(90deg,var(--acc),var(--cyan),var(--vio),var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 5s linear infinite}
+@keyframes grad{to{background-position:200% 0}}
+.lead{font-size:clamp(18px,2vw,23px);color:var(--ink);max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.disc{margin-top:22px;font-size:14px;color:var(--mute);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;display:inline-block}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
+.globe svg{width:100%;height:100%}
+.sticker{position:absolute;font-size:clamp(30px,4vw,46px);animation:float 5s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 4deg))}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--bd);background:rgba(255,255,255,.04);position:relative;z-index:1}
+.marq div{display:flex;gap:44px;width:max-content;padding:14px 0;animation:mq 28s linear infinite;font-weight:900;font-size:20px;letter-spacing:-.01em}
+.marq span::before{content:"✦";color:var(--acc);margin-right:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:84px 0 10px}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.15;font-weight:900;letter-spacing:-.04em;margin:12px 0 30px}
+.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--acc) 55%,transparent) 60%);padding:0 3px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{--c:var(--acc);background:var(--glass);border:1px solid var(--bd);border-radius:24px;padding:26px 24px;transition:.25s;backdrop-filter:blur(6px)}
+.card:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--c);box-shadow:0 20px 44px -18px var(--c)}
+.k1{--c:var(--coral)}.k2{--c:var(--cyan)}.k3{--c:var(--amber)}.k4{--c:var(--vio)}
+.card .no{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:#0a0f24;font-weight:900;font-size:20px;margin-bottom:14px}
+.card h3{font-size:23px;letter-spacing:-.02em;margin-bottom:8px}
+.card p{color:var(--mute);font-size:17px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.num b{display:block;font-size:clamp(50px,7vw,86px);font-weight:900;color:var(--acc);letter-spacing:-.04em;line-height:1}
+.num span{color:var(--mute);font-weight:700}
+
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:32px;border-top:3px dashed rgba(255,255,255,.28)}
+.steps .s{text-align:center;position:relative}
+.steps .n{width:66px;height:66px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-weight:900;font-size:26px;background:#101a3c;border:4px solid var(--acc);color:var(--acc);animation:glow 3s infinite}
+.steps .s:nth-child(2) .n{animation-delay:.7s}.steps .s:nth-child(3) .n{animation-delay:1.4s}.steps .s:nth-child(4) .n{animation-delay:2.1s}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(214,255,61,0)}50%{box-shadow:0 0 28px 4px rgba(214,255,61,.55)}}
+.steps p{font-size:16.5px;color:var(--ink)}
+
+/* risks */
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{font-weight:800;font-size:18px;padding:10px 20px;border-radius:99px;color:#0a0f24;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.chip:nth-child(1){background:var(--coral)}.chip:nth-child(2){background:var(--cyan);animation-delay:.3s}.chip:nth-child(3){background:var(--amber);animation-delay:.6s}.chip:nth-child(4){background:var(--vio);animation-delay:.9s}
+.sub{color:var(--mute);margin-top:18px;font-size:18px;max-width:720px}
+
+/* quote */
+.quote{margin:70px 0 0;border-radius:32px;padding:clamp(30px,5vw,60px);background:linear-gradient(120deg,rgba(214,255,61,.16),rgba(55,224,255,.12));border:1px solid var(--bd);text-align:center}
+.quote h2{margin:0 0 14px}
+.quote p{color:var(--mute);font-size:19px;max-width:760px;margin:0 auto 26px}
+footer{padding:50px 0 40px;color:var(--mute);font-size:14px;line-height:1.8;position:relative;z-index:1}
+footer b{color:var(--acc)}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* 편집 */
+body.editing [data-e]{outline:1.5px dashed rgba(255,255,255,.4);outline-offset:3px;cursor:text}
+body.editing [data-e]:focus{outline:2px solid var(--acc)}
+body.editing *{animation-play-state:paused!important}
+body.editing .reveal{opacity:1;transform:none}
+
+
+/* 수정 도크 */
+#dock{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#dkToggle{background:var(--acc);color:#0a0f24;border:0;border-radius:99px;padding:12px 20px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 12px 30px -8px #000;font-family:inherit}
+#dkPanel{display:none;width:min(360px,calc(100vw - 32px));background:#0e1631;border:1.5px solid #2a3556;border-radius:20px;padding:16px;box-shadow:0 24px 60px -10px #000}
+#dock.open #dkPanel{display:block}
+#dkPanel h4{font-size:13px;color:var(--mute);letter-spacing:.08em;margin:12px 0 6px}
+#dkPanel h4:first-child{margin-top:0}
+#dkPanel button{background:#131d38;border:1.5px solid #2a3556;color:var(--ink);padding:9px 14px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+#dkPanel button:hover,#dkPanel button.on{border-color:var(--acc)}
+#dkPanel button.on{background:#1f3060}
+#dkLink{width:100%;background:#131d38;border:1.5px solid #2a3556;color:var(--ink);padding:9px 12px;border-radius:12px;font-size:14px;margin-bottom:8px;font-family:inherit}
+#dkMsg{font-size:13px;color:var(--acc);margin-top:8px;min-height:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+@media print{#dock{display:none}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:10px}
+  .globe{max-width:340px;order:-1}
+  .g3,.g4,.nums,.steps{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
+  section{padding-top:60px}
+}
+@media (max-width:520px){.g3,.g4,.steps{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav>
+  <div class="logo">AI<i>×</i>외교행정</div>
+  <a class="btn pri" data-slides href="https://my-slides4.vercel.app/">슬라이드 보기 →</a>
+</nav>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="pill" data-e>AI활용 행정세미나 · 기말 포트폴리오</span>
+    <h1 data-e>AI랑 같이<br>일하면, <span class="grad">외교행정</span>은?</h1>
+    <p class="lead" data-e>주한독일대사관 영사 민원 안내를 사례로, AI가 도울 수 있는 일과 사람이 끝까지 책임져야 할 일을 정리했습니다.</p>
+    <div class="cta">
+      <a class="btn pri" data-slides href="https://my-slides4.vercel.app/">웹슬라이드로 보기</a>
+      <a class="btn" href="#why">핵심 메시지 ↓</a>
+    </div>
+    <p class="disc" data-e>※ 본 포트폴리오의 AI 활용 방안은 공개 자료에 기반한 제안이며, 실제 운영 중인 시스템이 아닙니다.</p>
+  </div>
+  <div class="globe" aria-hidden="true">
+    <svg viewBox="-280 -280 560 560">
+      <defs><radialGradient id="gg" cx="35%" cy="30%"><stop offset="0" stop-color="#5fb7ff"/><stop offset=".55" stop-color="#4a52e0"/><stop offset="1" stop-color="#1a1f6b"/></radialGradient><clipPath id="gc"><circle r="150"/></clipPath></defs>
+      <circle r="150" fill="url(#gg)"/>
+      <g clip-path="url(#gc)" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2">
+        <ellipse rx="150" ry="150"><animate attributeName="rx" values="150;0;150" dur="8s" repeatCount="indefinite"/></ellipse>
+        <ellipse rx="150" ry="150"><animate attributeName="rx" values="0;150;0;150;0" dur="8s" repeatCount="indefinite"/></ellipse>
+        <ellipse rx="100" ry="150"><animate attributeName="rx" values="100;150;0;150;100" dur="8s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="0" cy="-80" rx="127" ry="14"/><ellipse cx="0" cy="0" rx="150" ry="18"/><ellipse cx="0" cy="80" rx="127" ry="14"/>
+        <circle cx="-30" cy="-20" r="7" fill="#d6ff3d" stroke="none"><animate attributeName="r" values="5;11;5" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="60" cy="40" r="6" fill="#ff5d7d" stroke="none"><animate attributeName="r" values="4;10;4" dur="2.4s" repeatCount="indefinite"/></circle>
+      </g>
+      <circle r="150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+      <g transform="rotate(-22)" fill="none"><ellipse rx="235" ry="70" stroke="rgba(214,255,61,.55)" stroke-width="2.5" stroke-dasharray="8 10"/>
+        <g><animateMotion dur="9s" repeatCount="indefinite" path="M-235,0 a235,70 0 1,0 470,0 a235,70 0 1,0 -470,0"/><rect x="-18" y="-11" width="36" height="22" rx="7" fill="#d6ff3d"/><text x="0" y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#0a0f24" font-family="sans-serif">AI</text></g></g>
+      <g transform="rotate(28)" fill="none"><ellipse rx="200" ry="55" stroke="rgba(55,224,255,.5)" stroke-width="2" stroke-dasharray="3 9"/>
+        <g><animateMotion dur="6.5s" repeatCount="indefinite" path="M200,0 a200,55 0 1,0 -400,0 a200,55 0 1,0 400,0"/><circle r="13" fill="#ff5d7d"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif">✉</text></g></g>
+    </svg>
+    <span class="sticker" style="left:2%;top:8%;--r:-8deg">🛂</span>
+    <span class="sticker" style="right:2%;top:12%;--r:10deg;animation-delay:1s">✈️</span>
+    <span class="sticker" style="right:6%;bottom:6%;--r:-6deg;animation-delay:1.8s">🤖</span>
+    <span class="sticker" style="left:6%;bottom:10%;--r:6deg;animation-delay:2.6s">💬</span>
+  </div>
+</div>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>정확성</span><span>투명성</span><span>책임성</span><span>개인정보 보호</span><span>사람의 최종 검토</span><span>정확성</span><span>투명성</span><span>책임성</span><span>개인정보 보호</span><span>사람의 최종 검토</span>
+  <span>정확성</span><span>투명성</span><span>책임성</span><span>개인정보 보호</span><span>사람의 최종 검토</span><span>정확성</span><span>투명성</span><span>책임성</span><span>개인정보 보호</span><span>사람의 최종 검토</span>
+</div></div>
+
+<div class="wrap">
+  <section id="why">
+    <span class="pill reveal" data-e>핵심 메시지</span>
+    <h2 class="reveal" data-e>AI는 <span class="hl">돕고</span>, 판단과 책임은 <span class="hl">사람</span>이 진다</h2>
+    <div class="grid g3">
+      <div class="card k2 reveal"><div class="no">1</div><h3 data-e>찾는 부담을 줄인다</h3><p data-e>공식 자료는 이미 공개돼 있습니다. 문제는 내 목적에 맞는 안내를 찾고 구분하는 일. AI는 공식 페이지로 안내하는 길잡이가 됩니다.</p></div>
+      <div class="card k1 reveal"><div class="no">2</div><h3 data-e>판단은 대신하지 않는다</h3><p data-e>“비자를 받을 수 있습니다” 대신 “공식 안내에서 요건을 확인하세요”. 발급 여부 같은 공식 판단은 담당자의 몫입니다.</p></div>
+      <div class="card k3 reveal"><div class="no">3</div><h3 data-e>검증이 곧 역량이다</h3><p data-e>미래의 담당자는 AI를 얼마나 쓰느냐보다, AI의 답을 얼마나 정확히 검증하느냐로 평가받게 됩니다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="pill reveal" data-e>한눈에 보기</span>
+    <h2 class="reveal" data-e>이 포트폴리오가 다룬 것</h2>
+    <div class="nums reveal">
+      <div class="num"><b>5</b><span data-e>대사관 부서</span></div>
+      <div class="num"><b>11</b><span data-e>정리한 옵시디언 노트</span></div>
+      <div class="num"><b>4</b><span data-e>단계 정책 제안</span></div>
+      <div class="num"><b>4</b><span data-e>가지 핵심 위험</span></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="pill reveal" data-e>정책 제안</span>
+    <h2 class="reveal" data-e>작게 시작해서, 검증하며 넓힌다</h2>
+    <div class="steps reveal">
+      <div class="s"><div class="n">1</div><p data-e>공개 안내자료의 범위와 최신성 점검</p></div>
+      <div class="s"><div class="n">2</div><p data-e>자주 묻는 일반 정보 중심의 제한적 시범 서비스</p></div>
+      <div class="s"><div class="n">3</div><p data-e>담당자 검수와 이용자 피드백 수집</p></div>
+      <div class="s"><div class="n">4</div><p data-e>오류·보안·접근성 평가 후 개선 여부 결정</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="pill reveal" data-e>위험과 대응</span>
+    <h2 class="reveal" data-e>편리함보다 먼저 점검할 것</h2>
+    <div class="chips reveal"><span class="chip" data-e>사실과 다른 답변</span><span class="chip" data-e>개인정보 침해</span><span class="chip" data-e>책임 소재 불명확</span><span class="chip" data-e>편향과 접근성</span></div>
+    <p class="sub reveal" data-e>공식 자료에만 근거하고 출처와 확인 날짜를 표시하며, 개인정보는 최소화하고, 기존 예약·문의 절차는 그대로 유지합니다.</p>
+
+    <div class="quote reveal">
+      <h2 data-e>AI를 얼마나 쓰느냐보다<br><span class="hl">얼마나 검증하느냐</span></h2>
+      <p data-e>AI는 담당자를 대체하는 수단이 아니라 정보 접근과 반복 업무를 돕는 도구입니다. 공공기관의 신뢰는 정확성·개인정보 보호·책임성·사람의 최종 검토가 함께 보장될 때 유지됩니다.</p>
+      <a class="btn pri" data-slides href="https://my-slides4.vercel.app/">웹슬라이드로 자세히 보기 →</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <b>출처</b><br>
+  주한독일대사관, 비자 및 영사 업무 — seoul.diplo.de/kr-ko/service<br>
+  주한독일대사관, 부서 소개 — seoul.diplo.de/kr-ko/botschaft/1991420-1991420<br>
+  독일 외무부, 재외공관의 업무 — auswaertiges-amt.de/en/about-us/auslandsvertretungen/229722-229722<br>
+  <span data-e>가천대학교 행정학과 · AI활용 행정세미나 · 공개 자료 기반 학습 포트폴리오 (대사관 공식 자료가 아님)</span>
+</div></footer>
+
+<div id="dock">
+  <div id="dkPanel">
+    <h4>글자 수정</h4>
+    <div class="row"><button id="dkEdit">✏️ 글자 수정 켜기 (E)</button></div>
+    <h4>슬라이드 주소 (버튼 3개에 적용)</h4>
+    <input id="dkLink" spellcheck="false" aria-label="슬라이드 주소" placeholder="예: slides.html 또는 https://...vercel.app/slides.html">
+    <div class="row"><button id="dkApply">적용</button></div>
+    <h4>저장</h4>
+    <div class="row"><button id="dkSave">💾 수정본 HTML 저장 (Ctrl+S)</button></div>
+    <div id="dkMsg" role="status"></div>
+  </div>
+  <button id="dkToggle">✏️ 수정하기</button>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var KEY='land-'+location.pathname;
+  function get(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(KEY+k,v)}catch(e){}}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  $$('.reveal').forEach(function(e){io.observe(e)});
+  function msg(t){var m=$('#dkMsg');m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(function(){m.textContent=''},3500)}
+  /* 링크 */
+  var saved=get('link');if(saved)$$('[data-slides]').forEach(function(a){a.setAttribute('href',saved)});
+  $('#dkLink').value=$('[data-slides]').getAttribute('href');
+  $('#dkApply').onclick=function(){var v=$('#dkLink').value.trim();if(!v){msg('주소를 입력하세요');return}$$('[data-slides]').forEach(function(a){a.setAttribute('href',v)});put('link',v);msg('적용했어요 → '+v)};
+  /* 글자 수정 */
+  function setEdit(on){document.body.classList.toggle('editing',on);$$('[data-e]').forEach(function(e){if(on)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable')});$('#dkEdit').classList.toggle('on',on);$('#dkEdit').textContent=on?'✅ 수정 중 (끄려면 클릭)':'✏️ 글자 수정 켜기 (E)'}
+  $('#dkEdit').onclick=function(){setEdit(!document.body.classList.contains('editing'))};
+  $('#dkToggle').onclick=function(){$('#dock').classList.toggle('open')};
+  $$('[data-slides]').forEach(function(a){a.addEventListener('click',function(e){if(document.body.classList.contains('editing'))e.preventDefault()})});
+  /* 저장 */
+  function exportHTML(){var was=document.body.classList.contains('editing');if(was)setEdit(false);
+    var r=document.documentElement.cloneNode(true);r.querySelector('body').removeAttribute('class');
+    r.querySelectorAll('.reveal').forEach(function(e){e.classList.remove('in')});
+    r.querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
+    var d=r.querySelector('#dock');d.classList.remove('open');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+r.outerHTML],{type:'text/html'}));a.download='AI외교행정_랜딩페이지_수정본.html';document.body.appendChild(a);a.click();a.remove();msg('저장했어요 (다운로드 폴더 확인)');if(was)setEdit(true)}
+  $('#dkSave').onclick=exportHTML;
+  document.addEventListener('keydown',function(e){var t=e.target;if(t&&(t.isContentEditable||t.tagName==='INPUT')){if(e.key==='Escape')t.blur();return}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();exportHTML();return}
+    if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='e')setEdit(!document.body.classList.contains('editing'))});
+  document.addEventListener('paste',function(e){var t=e.target;if(t&&t.isContentEditable){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))}});
+})();
+</script>
+</body>
+</html>
